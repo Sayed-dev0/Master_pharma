@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Master Pharmacy - Your Trusted Medicine Partner in Gopalganj, Dinajpur, Bangladesh. Genuine medicines, home delivery, 24/7 support."/>
+<meta name="keywords" content="pharmacy, medicine, Dinajpur, Gopalganj, home delivery, genuine medicine, Master Pharmacy"/>
+<title>Master Pharmacy | Your Trusted Medicine Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ========== RESET & ROOT ========== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#0d9e6e;
+  --green2:#07c98b;
+  --green3:#e6f9f3;
+  --blue:#1a73e8;
+  --blue2:#e8f0fe;
+  --white:#ffffff;
+  --soft:#f4f9ff;
+  --glass:rgba(255,255,255,0.18);
+  --shadow:0 8px 32px rgba(13,158,110,0.13);
+  --text:#1a2340;
+  --muted:#6b7a99;
+  --radius:18px;
+  --transition:0.35s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#f0f8f4;color:var(--text);overflow-x:hidden}
+ 
+/* ========== LOADING SCREEN ========== */
+#loader{
+  position:fixed;inset:0;
+  background:linear-gradient(135deg,#0d9e6e,#1a73e8);
+  z-index:9999;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:18px;transition:opacity 0.6s,visibility 0.6s;
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-cross{font-size:3.5rem;animation:pulse 1.2s ease-in-out infinite}
+.loader-bar{width:180px;height:5px;background:rgba(255,255,255,0.25);border-radius:10px;overflow:hidden}
+.loader-fill{height:100%;background:#fff;border-radius:10px;animation:loadfill 1.8s ease forwards}
+.loader-text{color:#fff;font-size:1rem;font-weight:500;letter-spacing:1px}
+@keyframes loadfill{from{width:0}to{width:100%}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+ 
+/* ========== NAVBAR ========== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 5%;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(13,158,110,0.1);
+  transition:var(--transition);
+}
+nav.scrolled{box-shadow:0 4px 20px rgba(13,158,110,0.12)}
+.nav-inner{
+  max-width:1200px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;height:70px;
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+}
+.logo-text{font-size:1.15rem;font-weight:700;color:var(--green);line-height:1.1}
+.logo-sub{font-size:0.62rem;color:var(--muted);font-weight:400;letter-spacing:0.5px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--text);font-size:0.88rem;font-weight:500;
+  transition:color 0.2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:2px;background:var(--green);border-radius:2px;transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--green)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:linear-gradient(135deg,var(--green),#07c98b);
+  color:#fff;padding:9px 22px;border-radius:50px;
+  text-decoration:none;font-size:0.85rem;font-weight:600;
+  transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 4px 14px rgba(13,158,110,0.35);
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,158,110,0.45)}
+.menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--green)}
+ 
+/* Mobile Nav Drawer */
+.mobile-drawer{
+  display:none;position:fixed;top:70px;left:0;right:0;
+  background:rgba(255,255,255,0.97);backdrop-filter:blur(18px);
+  z-index:999;padding:20px 5% 28px;border-bottom:1px solid rgba(13,158,110,0.1);
+  box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+.mobile-drawer.open{display:block}
+.mobile-drawer ul{list-style:none;display:flex;flex-direction:column;gap:0}
+.mobile-drawer ul li a{
+  display:block;padding:13px 0;font-size:1rem;font-weight:500;
+  color:var(--text);text-decoration:none;border-bottom:1px solid rgba(0,0,0,0.05);
+  transition:color 0.2s;
+}
+.mobile-drawer ul li a:hover{color:var(--green)}
+.mobile-drawer .wa-link{
+  margin-top:14px;display:block;text-align:center;
+  background:linear-gradient(135deg,var(--green),#07c98b);
+  color:#fff;padding:12px;border-radius:12px;font-weight:700;text-decoration:none;
+}
+ 
+/* ========== HERO SECTION ========== */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,#e6f9f3 0%,#e8f0fe 50%,#f0f8f4 100%);
+  display:flex;align-items:center;padding:100px 5% 60px;
+  position:relative;overflow:hidden;
+}
+.hero-blob1{
+  position:absolute;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(13,158,110,0.12),transparent 70%);
+  top:-100px;right:-100px;border-radius:50%;
+  animation:float 6s ease-in-out infinite;
+}
+.hero-blob2{
+  position:absolute;width:350px;height:350px;
+  background:radial-gradient(circle,rgba(26,115,232,0.1),transparent 70%);
+  bottom:-80px;left:-80px;border-radius:50%;
+  animation:float 8s ease-in-out infinite reverse;
+}
+.hero-inner{
+  max-width:1200px;margin:auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:center;position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green3);color:var(--green);
+  padding:7px 18px;border-radius:50px;font-size:0.78rem;font-weight:600;
+  margin-bottom:20px;animation:slideDown 0.6s ease both;
+}
+.hero h1{
+  font-size:3rem;font-weight:800;line-height:1.15;
+  margin-bottom:18px;animation:slideUp 0.7s 0.1s ease both;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{
+  color:var(--muted);font-size:1.05rem;line-height:1.7;
+  margin-bottom:32px;animation:slideUp 0.7s 0.2s ease both;
+}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:slideUp 0.7s 0.3s ease both}
+.btn-primary{
+  background:linear-gradient(135deg,var(--green),#07c98b);
+  color:#fff;padding:14px 30px;border-radius:50px;text-decoration:none;
+  font-weight:600;font-size:0.95rem;transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 6px 20px rgba(13,158,110,0.4);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(13,158,110,0.5)}
+.btn-secondary{
+  background:#fff;color:var(--green);
+  padding:14px 30px;border-radius:50px;text-decoration:none;
+  font-weight:600;font-size:0.95rem;border:2px solid var(--green);
+  transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-secondary:hover{background:var(--green);color:#fff}
+.hero-img{animation:slideUp 0.7s 0.4s ease both}
+.hero-card{
+  background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);
+  border-radius:24px;padding:32px;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.6);
+}
+.hero-icon-big{
+  font-size:5rem;text-align:center;margin-bottom:16px;
+  animation:pulse 3s ease-in-out infinite;
+}
+.hero-name{text-align:center;font-weight:700;font-size:1.1rem;color:var(--text)}
+.hero-loc{text-align:center;color:var(--muted);font-size:0.82rem;margin-top:4px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.stat-item{text-align:center;padding:16px 8px;background:var(--green3);border-radius:14px}
+.stat-num{font-size:1.5rem;font-weight:800;color:var(--green)}
+.stat-label{font-size:0.72rem;color:var(--muted);font-weight:500;margin-top:2px}
+ 
+/* ========== SECTION BASE ========== */
+.section{padding:80px 5%}
+.section-inner{max-width:1200px;margin:auto}
+.section-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--green3);color:var(--green);
+  padding:6px 16px;border-radius:50px;font-size:0.75rem;font-weight:600;margin-bottom:14px;
+}
+.section-title{font-size:2.1rem;font-weight:800;margin-bottom:12px;line-height:1.2}
+.section-desc{color:var(--muted);font-size:1rem;line-height:1.7;max-width:560px}
+ 
+/* ========== ABOUT ========== */
+.about{background:#fff}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:center;margin-top:40px;
+}
+.about-card{
+  background:linear-gradient(135deg,var(--green3),var(--blue2));
+  border-radius:24px;padding:40px;text-align:center;
+}
+.owner-avatar{
+  width:100px;height:100px;
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  border-radius:50%;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;color:#fff;font-weight:700;
+  border:4px solid #fff;box-shadow:0 6px 20px rgba(13,158,110,0.3);
+}
+.owner-name{font-size:1.15rem;font-weight:700}
+.owner-title{color:var(--muted);font-size:0.85rem;margin-top:4px}
+.about-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--green);color:#fff;
+  padding:8px 16px;border-radius:50px;font-size:0.8rem;font-weight:600;margin-top:16px;
+}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.about-feat{
+  display:flex;align-items:center;gap:10px;
+  background:var(--soft);padding:14px;border-radius:14px;font-size:0.85rem;font-weight:500;
+}
+.feat-icon{font-size:1.3rem}
+.about-contact{margin-top:24px;background:var(--green3);border-radius:16px;padding:20px;text-align:left}
+.contact-item{
+  display:flex;align-items:center;gap:10px;
+  font-size:0.9rem;margin-bottom:10px;color:var(--text);
+}
+.contact-item:last-child{margin-bottom:0}
+ 
+/* ========== SERVICES ========== */
+.services{background:linear-gradient(135deg,#f0f8f4,#e8f0fe)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.svc-card{
+  background:#fff;border-radius:var(--radius);padding:28px 22px;text-align:center;
+  transition:transform 0.3s,box-shadow 0.3s;cursor:default;
+  border:1px solid transparent;
+}
+.svc-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 16px 40px rgba(13,158,110,0.15);
+  border-color:var(--green3);
+}
+.svc-icon{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,var(--green3),var(--blue2));
+  border-radius:18px;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;transition:transform 0.3s;
+}
+.svc-card:hover .svc-icon{transform:scale(1.1) rotate(5deg)}
+.svc-title{font-size:1rem;font-weight:700;margin-bottom:8px}
+.svc-desc{color:var(--muted);font-size:0.82rem;line-height:1.6}
+ 
+/* ========== MEDICINES ========== */
+.medicines{background:#fff}
+.medicine-controls{
+  display:flex;gap:12px;margin:28px 0 24px;
+  flex-wrap:wrap;align-items:center;
+}
+.search-box{
+  flex:1;min-width:200px;padding:12px 18px;border-radius:50px;
+  border:1.5px solid #e0e8f0;font-size:0.9rem;
+  font-family:'Poppins',sans-serif;outline:none;transition:border-color 0.2s;
+}
+.search-box:focus{border-color:var(--green)}
+.filter-btn{
+  padding:10px 18px;border-radius:50px;border:1.5px solid #e0e8f0;
+  background:#fff;font-size:0.8rem;font-weight:600;cursor:pointer;
+  transition:all 0.2s;font-family:'Poppins',sans-serif;color:var(--text);
+}
+.filter-btn.active,.filter-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.medicines-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.med-card{
+  background:var(--soft);border-radius:var(--radius);overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s;border:1px solid #e8f0e8;
+}
+.med-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(13,158,110,0.15)}
+.med-img{
+  width:100%;height:130px;
+  background:linear-gradient(135deg,var(--green3),var(--blue2));
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+}
+.med-body{padding:16px}
+.med-brand{font-size:0.7rem;color:var(--green);font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.med-name{font-size:0.9rem;font-weight:700;margin:4px 0;line-height:1.3}
+.med-type{font-size:0.72rem;color:var(--muted);margin-bottom:10px}
+.med-price{font-size:1.05rem;font-weight:800;color:var(--green);margin-bottom:12px}
+.med-cart-btn{
+  width:100%;padding:10px;
+  background:linear-gradient(135deg,var(--green),#07c98b);
+  color:#fff;border:none;border-radius:10px;font-size:0.82rem;font-weight:600;
+  cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;
+  font-family:'Poppins',sans-serif;
+}
+.med-cart-btn:hover{transform:scale(1.03);box-shadow:0 4px 14px rgba(13,158,110,0.4)}
+.med-cart-btn.added{background:linear-gradient(135deg,#07c98b,#00b89c);animation:pop 0.3s ease}
+ 
+/* ========== CART BADGE ========== */
+.cart-badge{
+  position:fixed;bottom:24px;right:24px;z-index:900;
+  background:linear-gradient(135deg,var(--green),#07c98b);
+  color:#fff;border-radius:50px;padding:12px 20px;
+  box-shadow:0 6px 24px rgba(13,158,110,0.4);
+  font-weight:700;font-size:0.9rem;cursor:pointer;
+  transition:transform 0.2s;display:none;align-items:center;gap:8px;
+}
+.cart-badge:hover{transform:scale(1.05)}
+ 
+/* ========== HEALTH TIPS ========== */
+.health-tips{
+  background:linear-gradient(135deg,#0d9e6e,#1a73e8);padding:80px 5%;
+}
+.health-tips-inner{max-width:1200px;margin:auto}
+.health-tips .section-tag{background:rgba(255,255,255,0.2);color:#fff}
+.health-tips .section-title{color:#fff}
+.health-tips .section-desc{color:rgba(255,255,255,0.8)}
+.tips-slider{position:relative;overflow:hidden;margin-top:36px}
+.tips-track{display:flex;gap:20px;transition:transform 0.5s cubic-bezier(.4,0,.2,1)}
+.tip-card{
+  min-width:280px;flex-shrink:0;
+  background:rgba(255,255,255,0.12);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:28px 24px;
+}
+.tip-emoji{font-size:2.5rem;margin-bottom:14px;display:block;animation:bounce 2s ease-in-out infinite}
+.tip-title{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:10px}
+.tip-text{color:rgba(255,255,255,0.85);font-size:0.85rem;line-height:1.65}
+.tips-nav{display:flex;gap:10px;margin-top:24px;justify-content:center}
+.tip-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.4);cursor:pointer;transition:all 0.3s;
+}
+.tip-dot.active{background:#fff;width:24px;border-radius:4px}
+ 
+/* ========== ORDER SECTION ========== */
+.order{background:#fff;padding:80px 5%}
+.order-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.order-form{background:var(--soft);border-radius:24px;padding:36px}
+.form-group{margin-bottom:18px}
+.form-label{font-size:0.82rem;font-weight:600;margin-bottom:6px;display:block;color:var(--text)}
+.form-input{
+  width:100%;padding:12px 16px;border-radius:12px;
+  border:1.5px solid #e0e8f0;font-family:'Poppins',sans-serif;
+  font-size:0.88rem;outline:none;transition:border-color 0.2s;background:#fff;
+}
+.form-input:focus{border-color:var(--green)}
+textarea.form-input{resize:none}
+.upload-area{
+  border:2px dashed var(--green);border-radius:14px;padding:28px;
+  text-align:center;cursor:pointer;transition:background 0.2s;background:#fff;
+}
+.upload-area:hover{background:var(--green3)}
+.upload-icon{font-size:2.2rem;margin-bottom:8px}
+.upload-text{font-size:0.85rem;color:var(--muted)}
+.wa-btn{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;border:none;border-radius:14px;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:18px;text-decoration:none;
+}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,0.4)}
+.order-info-title{font-size:1.6rem;font-weight:800;margin-bottom:16px}
+.order-steps{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.order-step{display:flex;gap:14px;align-items:flex-start}
+.step-num{
+  width:36px;height:36px;min-width:36px;
+  background:linear-gradient(135deg,var(--green),#07c98b);
+  color:#fff;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:0.85rem;
+}
+.step-content{padding-top:6px}
+.step-title{font-weight:700;font-size:0.92rem}
+.step-desc{color:var(--muted);font-size:0.82rem;margin-top:2px}
+ 
+/* ========== TESTIMONIALS ========== */
+.testimonials{background:var(--soft);padding:80px 5%}
+.testimonials-inner{max-width:1200px;margin:auto}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.test-card{
+  background:#fff;border-radius:20px;padding:28px;
+  box-shadow:0 4px 16px rgba(13,158,110,0.08);
+  transition:transform 0.3s;border:1px solid #eef5f0;
+}
+.test-card:hover{transform:translateY(-5px)}
+.test-stars{color:#f5a623;font-size:1rem;margin-bottom:14px;letter-spacing:2px}
+.test-text{color:var(--muted);font-size:0.88rem;line-height:1.7;margin-bottom:18px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:10px}
+.test-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:0.9rem;min-width:40px;
+}
+.test-name{font-weight:700;font-size:0.88rem}
+.test-loc{color:var(--muted);font-size:0.75rem}
+ 
+/* ========== FAQ ========== */
+.faq{background:#fff;padding:80px 5%}
+.faq-inner{max-width:1200px;margin:auto}
+.faq-list{margin-top:36px;max-width:780px;display:flex;flex-direction:column;gap:12px}
+.faq-item{border-radius:14px;border:1.5px solid #e8f0e8;overflow:hidden;transition:border-color 0.2s}
+.faq-item.open{border-color:var(--green)}
+.faq-question{
+  padding:18px 22px;font-weight:600;font-size:0.92rem;
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  background:#fff;transition:background 0.2s;user-select:none;
+}
+.faq-item.open .faq-question{background:var(--green3);color:var(--green)}
+.faq-arrow{transition:transform 0.3s;font-size:1.1rem;flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.3s}
+.faq-item.open .faq-answer{max-height:200px;padding:0 22px 18px}
+.faq-answer p{color:var(--muted);font-size:0.85rem;line-height:1.7}
+ 
+/* ========== CONTACT + MAP ========== */
+.contact{background:linear-gradient(135deg,#f0f8f4,#e8f0fe);padding:80px 5%}
+.contact-inner{max-width:1200px;margin:auto}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+.contact-info{display:flex;flex-direction:column;gap:16px}
+.contact-box{
+  display:flex;gap:14px;align-items:flex-start;
+  background:#fff;border-radius:16px;padding:20px;
+  box-shadow:0 4px 14px rgba(13,158,110,0.07);
+}
+.contact-icon{
+  width:44px;height:44px;min-width:44px;
+  background:linear-gradient(135deg,var(--green3),var(--blue2));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.contact-label{font-size:0.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.contact-val{font-size:0.92rem;font-weight:600;margin-top:2px}
+.map-wrap{border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(13,158,110,0.12);height:280px}
+.map-wrap iframe{width:100%;height:100%;border:none}
+.map-info{margin-top:16px;background:#fff;border-radius:16px;padding:18px;border:1px solid #eef5f0}
+.map-info-title{font-weight:700;margin-bottom:8px;font-size:0.95rem}
+.map-info-sub{color:var(--muted);font-size:0.85rem;line-height:1.6}
+ 
+/* ========== FOOTER ========== */
+footer{
+  background:linear-gradient(135deg,#0d2a1e,#0a1f3d);
+  color:rgba(255,255,255,0.85);padding:50px 5% 28px;
+}
+.footer-inner{max-width:1200px;margin:auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.footer-brand-name{color:#fff;font-size:1.2rem;font-weight:700}
+.footer-brand p{color:rgba(255,255,255,0.6);font-size:0.82rem;line-height:1.7;margin-top:12px}
+.footer-social{display:flex;gap:10px;margin-top:16px}
+.social-btn{
+  width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;font-size:1rem;transition:background 0.2s;
+}
+.social-btn:hover{background:var(--green)}
+.footer-heading{font-size:0.88rem;font-weight:700;margin-bottom:14px;color:#fff}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.82rem;transition:color 0.2s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:20px;text-align:center;
+  font-size:0.8rem;color:rgba(255,255,255,0.4);
+}
+ 
+/* ========== SCROLL ANIMATIONS ========== */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.6s,transform 0.6s}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-30px);transition:opacity 0.6s,transform 0.6s}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(30px);transition:opacity 0.6s,transform 0.6s}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+ 
+/* ========== RESPONSIVE ========== */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .order-inner{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .test-grid{grid-template-columns:1fr}
+  .nav-links,.nav-cta{display:none}
+  .menu-btn{display:block}
+  .hero h1{font-size:2.1rem}
+  .section-title{font-size:1.7rem}
+}
+@media(max-width:600px){
+  .services-grid{grid-template-columns:1fr 1fr}
+  .about-features{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .hero h1{font-size:1.7rem}
+  .hero{padding:90px 5% 50px}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .services-grid{grid-template-columns:1fr}
+  .hero-stats{gap:8px}
+}
+</style>
+</head>
+<body>
+ 
+<!-- ===== LOADER ===== -->
+<div id="loader">
+  <div class="loader-cross">💊</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">Master Pharmacy — Loading...</div>
+</div>
+ 
+<!-- ===== FLOATING CART BADGE ===== -->
+<div class="cart-badge" id="cartBadge" onclick="showCart()">
+  🛒 <span id="cartCount">0</span> items in cart
+</div>
+ 
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">💊</div>
+      <div>
+        <div class="logo-text">Master Pharmacy</div>
+        <div class="logo-sub">Gopalganj, Dinajpur</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#medicines">Medicines</a></li>
+      <li><a href="#tips">Health Tips</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.me/8801765049001?text=I%20want%20to%20order%20medicines" target="_blank" class="nav-cta">📲 Order Now</a>
+    <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+ 
+<!-- ===== MOBILE DRAWER ===== -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <ul>
+    <li><a href="#home" onclick="closeMenu()">🏠 Home</a></li>
+    <li><a href="#about" onclick="closeMenu()">🏥 About</a></li>
+    <li><a href="#services" onclick="closeMenu()">⚡ Services</a></li>
+    <li><a href="#medicines" onclick="closeMenu()">💊 Medicines</a></li>
+    <li><a href="#tips" onclick="closeMenu()">🧠 Health Tips</a></li>
+    <li><a href="#order" onclick="closeMenu()">📦 Order</a></li>
+    <li><a href="#contact" onclick="closeMenu()">📍 Contact</a></li>
+  </ul>
+  <a href="https://wa.me/8801765049001?text=I%20want%20to%20order%20medicines" target="_blank" class="wa-link">📲 Order via WhatsApp</a>
+</div>
+ 
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" id="home">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">✅ Trusted Since 2015 &bull; Gopalganj, Dinajpur</div>
+      <h1>Your Trusted<br/><span>Medicine Partner</span></h1>
+      <p>Get genuine medicines, fast home delivery, and expert pharmaceutical advice — all from Master Pharmacy, Gopalganj, Dinajpur. Available 24 hours a day, 7 days a week for you and your family.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/8801765049001?text=I%20want%20to%20order%20medicines" target="_blank" class="btn-primary">📲 Order Now</a>
+        <a href="#medicines" class="btn-secondary">💊 View Medicines</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="hero-card">
+        <div class="hero-icon-big">🏥</div>
+        <div class="hero-name">Master Pharmacy</div>
+        <div class="hero-loc">📍 Gopalganj, Dinajpur, Bangladesh</div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">5000+</div>
+            <div class="stat-label">Customers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Support</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Genuine</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== ABOUT SECTION ===== -->
+<section class="section about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-left">
+        <div class="about-card">
+          <div class="owner-avatar"><img src="Master.png"width="100" height="100"> </div>
+          <div class="owner-name">MD. Muyez Uddin</div>
+          <div class="owner-title">Pharmacist &amp; Owner</div>
+          <div class="about-badge">⭐ Licensed Pharmacist</div>
+          <div class="about-contact">
+            <div class="contact-item">📞 &nbsp;01727320716</div>
+            <div class="contact-item">📲 &nbsp;WhatsApp: 01765049001</div>
+            <div class="contact-item">📍 &nbsp;Gopalganj, Dinajpur, Bangladesh</div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-right">
+        <div class="section-tag">🏥 About Us</div>
+        <div class="section-title">Serving Your Health<br/>With Dedication</div>
+        <p style="color:var(--muted);line-height:1.8;margin-top:14px;font-size:0.95rem">
+          Master Pharmacy has been your trusted local healthcare partner in Gopalganj, Dinajpur for years. We provide genuine, licensed medicines with home delivery and dedicated round-the-clock support — because your health is our top priority.
+        </p>
+        <div class="about-features">
+          <div class="about-feat"><span class="feat-icon">✅</span>100% Genuine Medicines</div>
+          <div class="about-feat"><span class="feat-icon">🚚</span>Fast Home Delivery</div>
+          <div class="about-feat"><span class="feat-icon">💰</span>Competitive Prices</div>
+          <div class="about-feat"><span class="feat-icon">🩺</span>Expert Guidance</div>
+          <div class="about-feat"><span class="feat-icon">📄</span>Prescription Accepted</div>
+          <div class="about-feat"><span class="feat-icon">☎️</span>24/7 Available</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== SERVICES SECTION ===== -->
+<section class="section services" id="services">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center">
+      <div class="section-tag">⚡ Our Services</div>
+      <div class="section-title">What We Offer</div>
+      <div class="section-desc" style="margin:0 auto">Everything you need for your health — delivered with care, speed, and reliability.</div>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card fade-up">
+        <div class="svc-icon">🚚</div>
+        <div class="svc-title">Home Delivery</div>
+        <div class="svc-desc">Fast and reliable medicine delivery to your doorstep across Gopalganj and all of Dinajpur district</div>
+      </div>
+      <div class="svc-card fade-up">
+        <div class="svc-icon">☎️</div>
+        <div class="svc-title">24/7 Support</div>
+        <div class="svc-desc">Call or WhatsApp us at any time of day or night. We are always available for your health needs</div>
+      </div>
+      <div class="svc-card fade-up">
+        <div class="svc-icon">📄</div>
+        <div class="svc-title">Prescription Upload</div>
+        <div class="svc-desc">Upload your doctor's prescription via WhatsApp and receive the correct medicines promptly</div>
+      </div>
+      <div class="svc-card fade-up">
+        <div class="svc-icon">💊</div>
+        <div class="svc-title">Genuine Medicine</div>
+        <div class="svc-desc">100% certified, licensed medicines sourced only from trusted pharmaceutical manufacturers</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== MEDICINES SECTION ===== -->
+<section class="section medicines" id="medicines">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-tag">💊 Medicine Store</div>
+      <div class="section-title">Browse Our Medicines</div>
+      <div class="section-desc">Quality medicines from Square Pharma, Incepta, Healthcare Pharmaceuticals &amp; more</div>
+    </div>
+    <div class="medicine-controls fade-up">
+      <input class="search-box" id="medSearch" type="text"
+        placeholder="🔍 Search medicine name or brand..." oninput="filterMeds()"/>
+      <button class="filter-btn active" onclick="filterCat('All',this)">All</button>
+      <button class="filter-btn" onclick="filterCat('Tablet',this)">💊 Tablet</button>
+      <button class="filter-btn" onclick="filterCat('Syrup',this)">🧴 Syrup</button>
+      <button class="filter-btn" onclick="filterCat('Injection',this)">💉 Injection</button>
+      <button class="filter-btn" onclick="filterCat('Capsule',this)">🔵 Capsule</button>
+    </div>
+    <div class="medicines-grid fade-up" id="medsGrid"></div>
+  </div>
+</section>
+ 
+<!-- ===== HEALTH TIPS SECTION ===== -->
+<section class="health-tips" id="tips">
+  <div class="health-tips-inner">
+    <div class="fade-up">
+      <div class="section-tag">🧠 Health Tips</div>
+      <div class="section-title">Animated Health Tips</div>
+      <div class="section-desc">Expert health advice in Bengali &amp; English for you and your family</div>
+    </div>
+    <div class="tips-slider fade-up">
+      <div class="tips-track" id="tipsTrack">
+        <div class="tip-card">
+          <span class="tip-emoji">🩸</span>
+          <div class="tip-title">Diabetes Care / ডায়াবেটিস যত্ন</div>
+          <div class="tip-text">নিয়মিত রক্তের সুগার পরীক্ষা করুন। সুষম খাবার খান, প্রতিদিন ৩০ মিনিট হাঁটুন এবং সময়মতো ওষুধ নিন। মিষ্টি ও প্রক্রিয়াজাত খাবার এড়িয়ে চলুন।</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-emoji">🌡️</span>
+          <div class="tip-title">Fever Treatment / জ্বর চিকিৎসা</div>
+          <div class="tip-text">প্রচুর পানি পান করুন এবং বিশ্রাম নিন। জ্বরের জন্য প্যারাসিটামল ব্যবহার করুন। জ্বর ১০৩°F এর বেশি হলে বা ৩ দিনের বেশি থাকলে ডাক্তার দেখান।</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-emoji">🤧</span>
+          <div class="tip-title">Cold &amp; Cough / সর্দি কাশি</div>
+          <div class="tip-text">মধু ও আদা দিয়ে গরম পানি পান করুন। স্যালাইন ন্যাজাল ড্রপ ব্যবহার করুন। ঠান্ডা পানীয় এড়িয়ে চলুন এবং পর্যাপ্ত বিশ্রাম নিন।</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-emoji">🥗</span>
+          <div class="tip-title">Nutrition Tips / পুষ্টির টিপস</div>
+          <div class="tip-text">প্রচুর শাকসবজি, ফলমূল এবং শস্য খান। প্রতিদিন ৮ গ্লাস পানি পান করুন। লবণ, চিনি এবং ভাজা খাবার সীমিত রাখুন। সুষম খাদ্য আপনাকে সুস্থ রাখে।</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-emoji">❤️</span>
+          <div class="tip-title">Heart Health / হৃদয়ের স্বাস্থ্য</div>
+          <div class="tip-text">প্রতিদিন ব্যায়াম করুন, মানসিক চাপ কমান, ধূমপান ছেড়ে দিন। নিয়মিত রক্তচাপ পরীক্ষা করুন। মাছ, বাদাম খান — হৃদয়ের জন্য উপকারী।</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-emoji">😴</span>
+          <div class="tip-title">Good Sleep / ভালো ঘুম</div>
+          <div class="tip-text">সুস্বাস্থ্যের জন্য প্রতিদিন ৭-৮ ঘণ্টা ঘুমান। ঘুমানোর আগে স্ক্রিন এড়িয়ে চলুন। নিয়মিত ঘুমের সময় মেনে চলুন। ভালো ঘুম রোগ প্রতিরোধ ক্ষমতা বাড়ায়।</div>
+        </div>
+      </div>
+    </div>
+    <div class="tips-nav" id="tipsNav"></div>
+  </div>
+</section>
+ 
+<!-- ===== ORDER SECTION ===== -->
+<section class="order" id="order">
+  <div class="order-inner">
+    <div class="fade-left">
+      <div class="section-tag">📦 Order System</div>
+      <div class="order-info-title">How To Order</div>
+      <p style="color:var(--muted);font-size:0.92rem;line-height:1.7">
+        Order medicines easily via WhatsApp or fill the form and upload your prescription. We deliver fast across Gopalganj and Dinajpur.
+      </p>
+      <div class="order-steps">
+        <div class="order-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Fill the form or type your medicines</div>
+            <div class="step-desc">Enter medicine names or upload a clear prescription photo</div>
+          </div>
+        </div>
+        <div class="order-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Send via WhatsApp</div>
+            <div class="step-desc">Tap the button — your order details auto-fill in WhatsApp</div>
+          </div>
+        </div>
+        <div class="order-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Confirm &amp; Pay</div>
+            <div class="step-desc">Confirm your order and pay on delivery or via bKash/Nagad</div>
+          </div>
+        </div>
+        <div class="order-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Receive at Your Doorstep</div>
+            <div class="step-desc">Get your genuine medicines delivered to your home quickly</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="order-form fade-right">
+      <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:22px">📋 Place Your Order</h3>
+      <div class="form-group">
+        <label class="form-label">Your Name / আপনার নাম</label>
+        <input class="form-input" id="orderName" placeholder="Enter your full name" type="text"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number / ফোন নম্বর</label>
+        <input class="form-input" id="orderPhone" placeholder="01XXXXXXXXX" type="tel"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Address / ডেলিভারি ঠিকানা</label>
+        <input class="form-input" id="orderAddress" placeholder="Village, Upazila, Dinajpur" type="text"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Medicine Names / ওষুধের নাম লিখুন</label>
+        <textarea class="form-input" id="orderMeds" placeholder="Write medicine names, dosage, quantity..." rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Upload Prescription (Optional)</label>
+        <div class="upload-area" onclick="document.getElementById('prescFile').click()">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text">Click to upload prescription image (JPG, PNG, PDF)</div>
+          <input type="file" id="prescFile" accept="image/*,.pdf" style="display:none" onchange="handleUpload(this)"/>
+        </div>
+        <div id="uploadMsg" style="font-size:0.8rem;color:var(--green);margin-top:6px;display:none"></div>
+      </div>
+      <a id="waOrderBtn" class="wa-btn" href="#" onclick="buildWAOrder(event)">
+        📲 Order via WhatsApp — 01765049001
+      </a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="reviews">
+  <div class="testimonials-inner">
+    <div class="fade-up" style="text-align:center">
+      <div class="section-tag">⭐ Customer Reviews</div>
+      <div class="section-title">What Our Customers Say</div>
+      <div class="section-desc" style="margin:0 auto">Trusted by thousands of families across Dinajpur</div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card fade-up">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Master Pharmacy delivered my medicines within 2 hours. The quality is excellent and MD. Muyez bhai is very helpful and knowledgeable!"</div>
+        <div class="test-author">
+          <div class="test-avatar">RK</div>
+          <div>
+            <div class="test-name">Rahim Khan</div>
+            <div class="test-loc">Gopalganj, Dinajpur</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Finally a pharmacy that delivers at night too! I ordered at 11pm and got my medicines the next morning. Absolutely recommend to everyone!"</div>
+        <div class="test-author">
+          <div class="test-avatar">FJ</div>
+          <div>
+            <div class="test-name">Fatema Jahan</div>
+            <div class="test-loc">Dinajpur Sadar</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Prices are fair and medicines are 100% genuine. I uploaded my prescription via WhatsApp and it was super easy and fast. Full 5 stars!"</div>
+        <div class="test-author">
+          <div class="test-avatar">AH</div>
+          <div>
+            <div class="test-name">Arif Hossain</div>
+            <div class="test-loc">Birampur, Dinajpur</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== FAQ SECTION ===== -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="fade-up">
+      <div class="section-tag">❓ FAQ</div>
+      <div class="section-title">Frequently Asked Questions</div>
+      <div class="section-desc">Everything you need to know about Master Pharmacy</div>
+    </div>
+    <div class="faq-list fade-up" id="faqList"></div>
+  </div>
+</section>
+ 
+<!-- ===== CONTACT + MAP ===== -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="fade-up" style="text-align:center">
+      <div class="section-tag">📍 Contact Us</div>
+      <div class="section-title">Find &amp; Contact Us</div>
+      <div class="section-desc" style="margin:0 auto">We are located in Gopalganj, Dinajpur — always available for you</div>
+    </div>
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <div class="contact-box">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-val">Gopalganj, Dinajpur, Bangladesh</div>
+          </div>
+        </div>
+        <div class="contact-box">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val"><a href="tel:+8801727320716" style="color:var(--text);text-decoration:none">01727320716</a></div>
+          </div>
+        </div>
+        <div class="contact-box">
+          <div class="contact-icon">📲</div>
+          <div>
+            <div class="contact-label">WhatsApp — Order Here</div>
+            <div class="contact-val"><a href="https://wa.me/8801765049001" target="_blank" style="color:var(--text);text-decoration:none">01765049001</a></div>
+          </div>
+        </div>
+        <div class="contact-box">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-label">Working Hours</div>
+            <div class="contact-val">24/7 — Always Open for You</div>
+          </div>
+        </div>
+        <div class="contact-box">
+          <div class="contact-icon">👤</div>
+          <div>
+            <div class="contact-label">Owner</div>
+            <div class="contact-val">MD. Muyez Uddin (Licensed Pharmacist)</div>
+          </div>
+        </div>
+        <a class="wa-btn" href="https://wa.me/8801765049001?text=I%20want%20to%20order%20medicines" target="_blank">
+          📲 Chat on WhatsApp Now
+        </a>
+      </div>
+      <div>
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114938.4!2d88.6!3d25.63!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fb072b00000001%3A0x0!2sGopalganj%2C+Dinajpur%2C+Bangladesh!5e0!3m2!1sen!2sbd!4v1"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="map-info">
+          <div class="map-info-title">📌 Master Pharmacy</div>
+          <div class="map-info-sub">
+            Gopalganj, Dinajpur, Bangladesh<br/>
+            Owner: MD. Muyez Uddin<br/>
+            📞 01727320716 &nbsp;|&nbsp; 📲 01765049001
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="logo-icon" style="width:38px;height:38px;font-size:1.2rem">💊</div>
+          <div class="footer-brand-name">Master Pharmacy</div>
+        </div>
+        <p>Your trusted medicine partner in Gopalganj, Dinajpur. Genuine medicines, fast home delivery, and 24/7 expert support — because your health matters most.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="https://wa.me/8801765049001" target="_blank" title="WhatsApp">📲</a>
+          <a class="social-btn" href="tel:+8801727320716" title="Call">📞</a>
+          <a class="social-btn" href="#home" title="Home">🏠</a>
+          <a class="social-btn" href="#medicines" title="Medicines">💊</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#home">🏠 Home</a></li>
+          <li><a href="#about">🏥 About Us</a></li>
+          <li><a href="#services">⚡ Services</a></li>
+          <li><a href="#medicines">💊 Medicines</a></li>
+          <li><a href="#order">📦 Order Now</a></li>
+          <li><a href="#faq">❓ FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Our Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">🚚 Home Delivery</a></li>
+          <li><a href="#services">☎️ 24/7 Support</a></li>
+          <li><a href="#order">📄 Prescription Upload</a></li>
+          <li><a href="#services">💊 Genuine Medicines</a></li>
+          <li><a href="#tips">🧠 Health Tips</a></li>
+          <li><a href="#reviews">⭐ Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact Info</div>
+        <ul class="footer-links">
+          <li><a href="tel:+8801727320716">📞 01727320716</a></li>
+          <li><a href="https://wa.me/8801765049001" target="_blank">📲 01765049001</a></li>
+          <li><a href="#contact">📍 Gopalganj, Dinajpur</a></li>
+          <li><a href="#about">👤 MD. Muyez Uddin</a></li>
+          <li><a href="#home">⏰ Open 24/7</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Master Pharmacy &bull; MD. Muyez Uddin &bull; All Rights Reserved &bull; Gopalganj, Dinajpur, Bangladesh
+    </div>
+  </div>
+</footer>
+ 
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+/* ---- LOADER ---- */
+window.addEventListener('load', function(){
+  setTimeout(function(){ document.getElementById('loader').classList.add('hide'); }, 1800);
+});
+ 
+/* ---- NAVBAR SCROLL ---- */
+window.addEventListener('scroll', function(){
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+ 
+/* ---- MOBILE MENU ---- */
+function toggleMenu(){
+  document.getElementById('mobileDrawer').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobileDrawer').classList.remove('open');
+}
+document.addEventListener('click', function(e){
+  var drawer = document.getElementById('mobileDrawer');
+  var btn = document.getElementById('menuBtn');
+  if(drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)){
+    closeMenu();
+  }
+});
+ 
+/* ---- MEDICINE DATA ---- */
+var medicines = [
+  // Square Pharmaceuticals
+  {name:'Ace',brand:'Square Pharma',type:'Tablet',price:'৳1.2',emoji:'💊'},
+  {name:'Ace plus',brand:'Square Pharma',type:'Tablet',price:'৳2.5',emoji:'💊'},
+  {name:'Seclo 20mg',brand:'Square Pharma',type:'Capsule',price:'৳6',emoji:'🔵'},
+  {name:'Amodis 400mg',brand:'Square Pharma',type:'Tablet',price:'৳1.7',emoji:'💊'},
+  {name:'Maxpro 20mg',brand:' RENATA LIMITED',type:'Capsule',price:'৳7',emoji:'🔵'},
+  {name:'Tufnil 500mg',brand:'Eskayef Pharmaceuticals Ltd.',type:'Tablet',price:'৳10',emoji:'💊'},
+  {name:'Renova Syrup',brand:'Opsonin Pharma Ltd.',type:'Syrup 60ml',price:'৳35',emoji:'🧴'},
+  {name:'VOLINAC Gel',brand:'Square Pharma',type:'Cream',price:'৳100',emoji:'🧴'},
+  {name:'Ace Duo',brand:'Square Pharma',type:'Tablet',price:'৳2',emoji:'💊'},
+  // Incepta Pharmaceuticals
+  {name:'Cef-3 200mg',brand:'Square Pharmaceuticals PLC',type:'Capsule',price:'৳45',emoji:'🔵'},
+  {name:'Monas 10mg',brand:'ACME Laboratories Ltd.',type:'Tablet',price:'৳17.5',emoji:'💊'},
+  {name:'Fexo 120mg',brand:'Square Pharmaceuticals PLC',type:'Tablet',price:'৳9',emoji:'💊'},
+  {name:'Abdolax Oral Solution',brand:'Incepta',type:'Syrup 100ml',price:'৳100',emoji:'🧴'},
+  {name:'Aknill Capsule',brand:'Incepta',type:'Capsule',price:'৳40',emoji:'🔵'},
+  {name:'Alneed Gold ',brand:'Incepta',type:'Capsule',price:'৳6',emoji:'🔵'},
+  // Healthcare Pharmaceuticals
+
+  {name:'Alcet Oral Solution',brand:'Healthcare',type:'Syrup',price:'60 ml bottle: ৳ 50.00',emoji:'🧴'},
+  {name:'Zimax 500mg',brand:'Square Pharmaceuticals PLC',type:'Tablet',price:'৳40',emoji:'💊'},
+  {name:'Pantonix 20mg',brand:'Incepta Pharmaceuticals Ltd.',type:'Tablet',price:'Unit Price: ৳ 7.00 (7 x 14: ৳ 686.00)',emoji:'💊'},
+  {name:'Candinil Powder for Suspension',brand:'Healthcare',type:'Syrup',price:'35 ml bottle: ৳ 78.00',emoji:'🧴'},
+  
+];
+ 
+var cartItems = [];
+var cartCount = 0;
+var activeCat = 'All';
+ 
+function renderMeds(list){
+  var grid = document.getElementById('medsGrid');
+  grid.innerHTML = '';
+  if(!list.length){
+    grid.innerHTML = '<div style="color:var(--muted);font-size:0.9rem;padding:30px 0;grid-column:1/-1">No medicines found. Try a different search or filter.</div>';
+    return;
+  }
+  list.forEach(function(m, i){
+    var card = document.createElement('div');
+    card.className = 'med-card';
+    card.setAttribute('data-index', i);
+    card.innerHTML =
+      '<div class="med-img">' + m.emoji + '</div>' +
+      '<div class="med-body">' +
+        '<div class="med-brand">' + m.brand + '</div>' +
+        '<div class="med-name">' + m.name + '</div>' +
+        '<div class="med-type">' + m.type + '</div>' +
+        '<div class="med-price">' + m.price + '</div>' +
+        '<button class="med-cart-btn" id="mbtn_' + i + '" onclick="addCart(\'' + m.name.replace(/'/g,"\\'") + '\',' + i + ')">🛒 Add to Cart</button>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+ 
+function filterMeds(){
+  var q = document.getElementById('medSearch').value.toLowerCase();
+  var list = activeCat === 'All' ? medicines : medicines.filter(function(m){ return m.type === activeCat; });
+  list = list.filter(function(m){ return m.name.toLowerCase().indexOf(q) > -1 || m.brand.toLowerCase().indexOf(q) > -1; });
+  renderMeds(list);
+}
+ 
+function filterCat(cat, btn){
+  activeCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  filterMeds();
+}
+ 
+function addCart(name, i){
+  cartItems.push(name);
+  cartCount++;
+  var btn = document.getElementById('mbtn_' + i);
+  if(btn){
+    btn.textContent = '✅ Added!';
+    btn.classList.add('added');
+    setTimeout(function(){ btn.textContent = '🛒 Add to Cart'; btn.classList.remove('added'); }, 1200);
+  }
+  var badge = document.getElementById('cartBadge');
+  badge.style.display = 'flex';
+  document.getElementById('cartCount').textContent = cartCount;
+}
+ 
+function showCart(){
+  if(cartItems.length === 0){
+    alert('Your cart is empty. Add medicines first!');
+  } else {
+    var msg = 'Cart Items (' + cartCount + '):\n\n' + cartItems.join('\n') + '\n\nOrder via WhatsApp?';
+    if(confirm(msg)){
+      buildWAOrderFromCart();
+    }
+  }
+}
+ 
+function buildWAOrderFromCart(){
+  var cartStr = cartItems.join(', ');
+  var text = encodeURIComponent('Hello Master Pharmacy!\n\nI want to order:\n' + cartStr + '\n\nPlease confirm availability and price. Thank you!');
+  window.open('https://wa.me/8801765049001?text=' + text, '_blank');
+}
+ 
+renderMeds(medicines);
+ 
+/* ---- HEALTH TIPS SLIDER ---- */
+var tipsTrack = document.getElementById('tipsTrack');
+var tipsNav = document.getElementById('tipsNav');
+var tipIdx = 0;
+var totalTips = 6;
+var tipCardWidth = 300; // 280px card + 20px gap
+ 
+for(var t = 0; t < totalTips; t++){
+  (function(idx){
+    var dot = document.createElement('div');
+    dot.className = 'tip-dot' + (idx === 0 ? ' active' : '');
+    dot.onclick = function(){ goTip(idx); };
+    tipsNav.appendChild(dot);
+  })(t);
+}
+ 
+function goTip(i){
+  tipIdx = i;
+  tipsTrack.style.transform = 'translateX(' + (-(i * tipCardWidth)) + 'px)';
+  document.querySelectorAll('.tip-dot').forEach(function(d, j){
+    d.classList.toggle('active', j === i);
+  });
+}
+ 
+var tipTimer = setInterval(function(){
+  tipIdx = (tipIdx + 1) % totalTips;
+  goTip(tipIdx);
+}, 3500);
+ 
+/* ---- FAQ ---- */
+var faqs = [
+  {
+    q: 'Do you deliver medicines to home?',
+    a: 'Yes! We offer fast home delivery across Gopalganj and all surrounding areas in Dinajpur district. Just order via WhatsApp and we will deliver to your doorstep.'
+  },
+  {
+    q: 'Are your medicines genuine and certified?',
+    a: 'Absolutely. We only stock medicines from licensed pharmaceutical companies like Square Pharma, Incepta, and Healthcare Pharmaceuticals. All medicines are certified and genuine.'
+  },
+  {
+    q: 'How do I upload my prescription?',
+    a: 'Simply take a clear photo of your prescription and send it to our WhatsApp number 01765049001. We will process your order immediately and confirm availability.'
+  },
+  {
+    q: 'What are your working hours?',
+    a: 'Master Pharmacy is available 24 hours a day, 7 days a week. You can call us at 01727320716 or WhatsApp us at 01765049001 at any time.'
+  },
+  {
+    q: 'Can I pay on delivery?',
+    a: 'Yes! We accept cash on delivery. We also support mobile banking payments via bKash and Nagad for your convenience.'
+  },
+  {
+    q: 'What areas do you deliver to?',
+    a: 'We deliver across Gopalganj and the entire Dinajpur district. For orders outside our standard area, contact us and we will arrange the best delivery option for you.'
+  },
+];
+ 
+var faqList = document.getElementById('faqList');
+faqs.forEach(function(f, i){
+  var item = document.createElement('div');
+  item.className = 'faq-item';
+  item.innerHTML =
+    '<div class="faq-question" onclick="toggleFAQ(' + i + ')">' +
+      '<span>' + f.q + '</span>' +
+      '<span class="faq-arrow">▼</span>' +
+    '</div>' +
+    '<div class="faq-answer"><p>' + f.a + '</p></div>';
+  faqList.appendChild(item);
+});
+ 
+function toggleFAQ(i){
+  document.querySelectorAll('.faq-item').forEach(function(el, j){
+    if(j === i){
+      el.classList.toggle('open');
+    } else {
+      el.classList.remove('open');
+    }
+  });
+}
+ 
+/* ---- ORDER VIA WHATSAPP ---- */
+function buildWAOrder(e){
+  e.preventDefault();
+  var name    = document.getElementById('orderName').value.trim() || 'Customer';
+  var phone   = document.getElementById('orderPhone').value.trim() || 'Not provided';
+  var address = document.getElementById('orderAddress').value.trim() || 'Not provided';
+  var meds    = document.getElementById('orderMeds').value.trim() || 'Please advise';
+  var cartStr = cartItems.length ? '\n\nCart Items: ' + cartItems.join(', ') : '';
+  var message =
+    'Hello Master Pharmacy! 💊\n\n' +
+    '📋 *New Order Request*\n\n' +
+    '👤 Name: ' + name + '\n' +
+    '📞 Phone: ' + phone + '\n' +
+    '📍 Address: ' + address + '\n' +
+    '💊 Medicines: ' + meds +
+    cartStr + '\n\n' +
+    'Please confirm availability and delivery time. Thank you!';
+  window.open('https://wa.me/8801765049001?text=' + encodeURIComponent(message), '_blank');
+}
+ 
+function handleUpload(inp){
+  if(inp.files && inp.files.length){
+    var msg = document.getElementById('uploadMsg');
+    msg.style.display = 'block';
+    msg.textContent = '✅ Prescription "' + inp.files[0].name + '" selected. Please send it separately in WhatsApp after clicking Order.';
+  }
+}
+ 
+/* ---- SCROLL ANIMATIONS ---- */
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.12});
+ 
+document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(function(el){
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
+ 
